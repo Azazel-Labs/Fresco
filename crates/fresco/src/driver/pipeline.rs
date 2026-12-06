@@ -686,7 +686,7 @@ fn preprocess_source(src: &str) -> Result<String, Vec<Diag>> {
             "#define" => {
                 if active {
                     let Some(name) = parts.next() else {
-                        diags.push(Diag::error(span.clone(), "invalid #define directive"));
+                        diags.push(Diag::error(span, "invalid #define directive"));
                         out.push_str(&mask_line(line));
                         continue;
                     };
@@ -713,12 +713,12 @@ fn preprocess_source(src: &str) -> Result<String, Vec<Diag>> {
             "#else" => {
                 if let Some(frame) = stack.last_mut() {
                     if frame.in_else {
-                        diags.push(Diag::error(span.clone(), "duplicate #else in conditional"));
+                        diags.push(Diag::error(span, "duplicate #else in conditional"));
                     }
                     frame.in_else = true;
                     active = frame.parent_active && !frame.condition_true;
                 } else {
-                    diags.push(Diag::error(span.clone(), "#else without matching #if"));
+                    diags.push(Diag::error(span, "#else without matching #if"));
                 }
                 out.push_str(&mask_line(line));
             }
@@ -726,7 +726,7 @@ fn preprocess_source(src: &str) -> Result<String, Vec<Diag>> {
                 if let Some(frame) = stack.pop() {
                     active = frame.parent_active;
                 } else {
-                    diags.push(Diag::error(span.clone(), "#endif without matching #if"));
+                    diags.push(Diag::error(span, "#endif without matching #if"));
                 }
                 out.push_str(&mask_line(line));
             }
@@ -741,7 +741,7 @@ fn preprocess_source(src: &str) -> Result<String, Vec<Diag>> {
             _ => {
                 diags.push(
                     Diag::error(
-                        span.clone(),
+                        span,
                         format!("unsupported preprocessor directive `{keyword}`"),
                     )
                     .with_help("supported directives: #define, #if, #else, #endif, #pragma"),
@@ -1366,7 +1366,7 @@ fn load_implicit_engine_modules(
         let pre_src = match preprocess_source(&src) {
             Ok(s) => s,
             Err(ds) => {
-                diags.push(FileDiagnostics::one(canonical.clone(), src.as_str(), ds));
+                diags.push(FileDiagnostics::one(canonical, src.as_str(), ds));
                 continue;
             }
         };
@@ -1374,7 +1374,7 @@ fn load_implicit_engine_modules(
         let tokens = match lex(&pre_src) {
             Ok(t) => t,
             Err(ds) => {
-                diags.push(FileDiagnostics::one(canonical.clone(), src.as_str(), ds));
+                diags.push(FileDiagnostics::one(canonical, src.as_str(), ds));
                 continue;
             }
         };
@@ -1393,7 +1393,7 @@ fn load_implicit_engine_modules(
             .map(|entry| (&entry.kind, &entry.name));
         if let Some((entry_kind, entry_name)) = declared_entry {
             diags.push(FileDiagnostics::one(
-                canonical.clone(),
+                canonical,
                 src.as_str(),
                 vec![Diag::error(
                     0..0,

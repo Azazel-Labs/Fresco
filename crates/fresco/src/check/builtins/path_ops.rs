@@ -87,7 +87,6 @@ pub fn tangent_at_path_check_impl(
     )))
 }
 
-#[doc(hidden)]
 inventory::submit! {
     BuiltinDecl {
         id: BuiltinId("point_at_path"),
@@ -115,7 +114,6 @@ inventory::submit! {
     }
 }
 
-#[doc(hidden)]
 inventory::submit! {
     BuiltinDecl {
         id: BuiltinId("tangent_at_path"),

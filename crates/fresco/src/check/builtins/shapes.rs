@@ -609,7 +609,7 @@ builtin! {
             let st = sx_sin(t.clone());
             let ct = sx_cos(t.clone());
             let st2 = st.clone() * st.clone();
-            let xshape = Sx::Lit(16.0) * (st2 * st.clone());
+            let xshape = Sx::Lit(16.0) * (st2 * st);
 
             let c2 = sx_cos(Sx::Lit(2.0) * t.clone());
             let c3 = sx_cos(Sx::Lit(3.0) * t.clone());

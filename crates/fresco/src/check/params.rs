@@ -542,7 +542,7 @@ impl Checker {
                         // Convert (V2, V2) to [[Sx; 2]; 2]
                         let mat_array = [
                             [mat.0.0.clone(), mat.0.1.clone()],
-                            [mat.1.0.clone(), mat.1.1.clone()],
+                            [mat.1.0.clone(), mat.1.1],
                         ];
                         let Some(values_mat) =
                             self.require_const_param_mat(&mat_array, "element", item.span.clone())
@@ -573,7 +573,7 @@ impl Checker {
                         let mat_array = [
                             [mat.0.0.clone(), mat.0.1.clone(), mat.0.2.clone()],
                             [mat.1.0.clone(), mat.1.1.clone(), mat.1.2.clone()],
-                            [mat.2.0.clone(), mat.2.1.clone(), mat.2.2.clone()],
+                            [mat.2.0.clone(), mat.2.1.clone(), mat.2.2],
                         ];
                         let Some(values_mat) =
                             self.require_const_param_mat(&mat_array, "element", item.span.clone())
@@ -627,12 +627,7 @@ impl Checker {
                                 mat.2.2.clone(),
                                 mat.2.3.clone(),
                             ],
-                            [
-                                mat.3.0.clone(),
-                                mat.3.1.clone(),
-                                mat.3.2.clone(),
-                                mat.3.3.clone(),
-                            ],
+                            [mat.3.0.clone(), mat.3.1.clone(), mat.3.2.clone(), mat.3.3],
                         ];
                         let Some(values_mat) =
                             self.require_const_param_mat(&mat_array, "element", item.span.clone())

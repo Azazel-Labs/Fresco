@@ -23,10 +23,7 @@ fn sx_worley2(px: Sx, py: Sx) -> Sx {
             let cell_y = iy.clone() + Sx::Lit(oy as f32);
 
             let jx = Checker::sx_hash2(cell_x.clone(), cell_y.clone());
-            let jy = Checker::sx_hash2(
-                cell_x.clone() + Sx::Lit(19.19),
-                cell_y.clone() + Sx::Lit(73.73),
-            );
+            let jy = Checker::sx_hash2(cell_x + Sx::Lit(19.19), cell_y + Sx::Lit(73.73));
 
             let px = Sx::Lit(ox as f32) + jx;
             let py = Sx::Lit(oy as f32) + jy;

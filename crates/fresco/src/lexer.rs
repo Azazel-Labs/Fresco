@@ -227,8 +227,11 @@ pub enum Token {
     #[token("\n")]
     Newline,
 
-    #[regex(r"/\*([^*]|\*+[^*/])*\*+/", logos::skip, allow_greedy = true)]
-    #[regex(r"//[^\r\n]*", logos::skip, allow_greedy = true)]
+    #[regex(
+        r"/\*([^*]|\*+[^*/])*\*+/|//[^\r\n]*",
+        logos::skip,
+        allow_greedy = true
+    )]
     Comment,
 
     // Keywords

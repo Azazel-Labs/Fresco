@@ -1707,7 +1707,7 @@ impl Checker {
                             );
                             continue;
                         }
-                        let value = Value::Space(resolved.xforms.clone());
+                        let value = Value::Space(resolved.xforms);
                         self.record_span_value(span.start, span.end, &value);
                         self.bind(name.clone(), value);
                     }
@@ -2590,9 +2590,7 @@ impl Checker {
                             {
                                 self.diags.push(
                                     Diag::warning(
-                                        binding_span
-                                            .clone()
-                                            .expect("legacy repeat binding alias should have a span"),
+                                        binding_span.expect("legacy repeat binding alias should have a span"),
                                         format!(
                                             "`repeat(..., {alias}: ...)` is deprecated; use `cell:`"
                                         ),

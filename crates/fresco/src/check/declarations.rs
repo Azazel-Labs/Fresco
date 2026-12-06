@@ -113,7 +113,7 @@ pub(super) fn create_checker_for_surface(
             for variant in &en.variants {
                 variants.insert(variant.name.clone(), variant.span.clone());
             }
-            enum_defs.insert(en.name.clone(), EnumDef { variants });
+            enum_defs.insert(en.name, EnumDef { variants });
         }
     }
 
@@ -1155,7 +1155,7 @@ pub fn check(
             for variant in &en.variants {
                 variants.insert(variant.name.clone(), variant.span.clone());
             }
-            enum_defs.insert(en.name.clone(), EnumDef { variants });
+            enum_defs.insert(en.name, EnumDef { variants });
         }
     }
     info!(

@@ -637,8 +637,8 @@ impl Graph<'_> {
                     if active {
                         self.calls.push(Call {
                             operation: name.clone(),
-                            point: point.clone(),
-                            target: target.clone(),
+                            point,
+                            target,
                             args: args.clone(),
                             bindings: scope.bindings.clone(),
                             resources,
@@ -764,7 +764,7 @@ impl Graph<'_> {
                     let parameter = GlobalParamDecl {
                         name: format!("__operation_{name}"),
                         name_span: parameter.span.clone(),
-                        ty_name: ty.clone(),
+                        ty_name: ty,
                         ty_span: parameter.span.clone(),
                         default: None,
                         range: None,

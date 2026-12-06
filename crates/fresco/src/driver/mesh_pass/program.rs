@@ -1528,7 +1528,7 @@ pub(in crate::driver) fn service_closure(
             tokens: std::collections::BTreeMap::new(),
             resources: BTreeSet::new(),
         });
-        let (name, params, result, mut body) = if imported {
+        let (name, mut params, result, mut body) = if imported {
             let function = &program.functions[index];
             if !function.type_params.is_empty() {
                 return Err(
@@ -1600,7 +1600,7 @@ pub(in crate::driver) fn service_closure(
         functions.needed.clear();
         functions.needed_imports.clear();
         functions
-            .statements(&mut body, &mut params.clone())
+            .statements(&mut body, &mut params)
             .map_err(|e| format!("shader service helper `{name}`: {e}"))?;
         if result != "void" && iterator_element.is_none() && !returns(&body) {
             return Err(format!(

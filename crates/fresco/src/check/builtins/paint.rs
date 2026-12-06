@@ -248,7 +248,6 @@ builtin! {
     }
 }
 
-#[doc(hidden)]
 inventory::submit! {
     BuiltinDecl {
         id: BuiltinId("fill_path"),
@@ -275,7 +274,6 @@ inventory::submit! {
     }
 }
 
-#[doc(hidden)]
 inventory::submit! {
     BuiltinDecl {
         id: BuiltinId("stroke_path"),

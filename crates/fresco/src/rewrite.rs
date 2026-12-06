@@ -317,7 +317,7 @@ fn apply_user_defined_rewrites(hir: &mut Hir) {
                 def_idx: result_def_idx,
                 inner: None,
                 args: result_args,
-                span: outer_span.clone(),
+                span: outer_span,
             };
 
             let guard_note = if rule.guard_expr.is_some() {

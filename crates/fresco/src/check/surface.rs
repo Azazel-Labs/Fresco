@@ -1690,7 +1690,7 @@ pub(crate) fn check_surface(
                     checker.scopes.push(HashMap::new());
                     for (name, value) in [
                         ("__surface_previous", previous.clone()),
-                        ("__surface_next", next.clone()),
+                        ("__surface_next", next),
                         ("__surface_weight", Value::Scalar(weight.clone())),
                     ] {
                         checker.bind(name.into(), value);

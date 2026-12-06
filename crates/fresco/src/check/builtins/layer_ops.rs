@@ -78,7 +78,6 @@ pub fn blur_shape_receiver_error_check_impl(
     None
 }
 
-#[doc(hidden)]
 inventory::submit! {
     BuiltinDecl {
         id: BuiltinId("blur_shape_receiver_error"),

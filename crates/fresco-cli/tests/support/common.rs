@@ -119,10 +119,7 @@ pub fn unique_temp_dir(suffix: &str) -> PathBuf {
 fn next_temp_id() -> usize {
     use std::sync::atomic::{AtomicUsize, Ordering};
     static NEXT: AtomicUsize = AtomicUsize::new(0);
-    NEXT.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
-        value.checked_add(1)
-    })
-    .expect("test temporary path counter exhausted")
+    NEXT.fetch_add(1, Ordering::Relaxed)
 }
 
 /// Repository examples exercise the selected sample integration explicitly.
