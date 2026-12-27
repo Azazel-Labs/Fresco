@@ -6,7 +6,7 @@
 [![Coverage](https://azazel-labs.github.io/Fresco/coverage/badge.svg)](https://azazel-labs.github.io/Fresco/coverage/html/index.html)
 [![Rust 1.98.1+](https://img.shields.io/badge/rust-1.98.1%2B-orange?logo=rust)](https://www.rust-lang.org)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](LICENSE)
-[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/DCkpByRua)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/bdwPUNwJv7)
 [![Playground](https://img.shields.io/badge/playground-try_Fresco-ff2d78)](https://azazel-labs.github.io/Fresco/)
 
 </div>
