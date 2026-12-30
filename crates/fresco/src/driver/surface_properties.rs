@@ -268,7 +268,7 @@ fn resolve_schema(
                 let mut node = match value {
                     serde_json::Value::Object(value) => {
                         super::styles::selection_override(&context, value, &surface.name_span)
-                            .map_err(&fail)?
+                            .map_err(fail)?
                     }
                     serde_json::Value::String(value) => Expr::Var(value.clone()),
                     serde_json::Value::Bool(value) => Expr::Var(value.to_string()),

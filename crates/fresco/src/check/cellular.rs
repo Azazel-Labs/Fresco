@@ -354,7 +354,7 @@ impl Checker {
                 let motion =
                     self.contour_enum(bag, "motion", &["perimeter", "angular"], "perimeter")?;
                 let angular = motion == "angular";
-                let pixel_metric = speed.as_ref().is_some_and(&pixels) || pixels(&tail);
+                let pixel_metric = speed.as_ref().is_some_and(pixels) || pixels(&tail);
                 if angular && (pixel_metric || speed.is_some()) {
                     self.diags.push(Diag::error(span.clone(), "angular chase uses lap or head and a fractional tail; pixel speed requires perimeter motion"));
                     return None;
